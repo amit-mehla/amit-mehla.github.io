@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amit Mehla — Senior Frontend Engineer</title>
+<meta name="description" content="Senior Frontend Engineer specializing in React, Next.js, and TypeScript. Shipping fast, accessible SaaS interfaces from Jaipur, India." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Amit Mehla — Senior Frontend Engineer" />
+<meta property="og:description" content="React · Next.js · TypeScript. Building fast, accessible SaaS UIs." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ─────────────────────────────────────────────
+     Tokens
+     ───────────────────────────────────────────── */
+  :root {
+    --bg: #0E0E0C;
+    --bg-raised: #15141111;
+    --fg: #EAE4D6;
+    --fg-muted: #8B857A;
+    --fg-dim: #4D4A44;
+    --accent: #E5A019;
+    --accent-dim: rgba(229, 160, 25, 0.12);
+    --border: #252220;
+    --border-strong: #3A3633;
+
+    --font-display: 'Fraunces', 'Times New Roman', serif;
+    --font-sans: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+
+    --container: 1180px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Subtle film grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* ─────────────────────────────────────────────
+     Layout
+     ───────────────────────────────────────────── */
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 1.25rem; }
+  }
+
+  /* ─────────────────────────────────────────────
+     Header / Nav
+     ───────────────────────────────────────────── */
+  header.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    background: rgba(14, 14, 12, 0.6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  header.top .mark {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  header.top .meta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  header.top .status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(229, 160, 25, 0.7);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(229, 160, 25, 0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(229, 160, 25, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 160, 25, 0); }
+  }
+
+  @media (max-width: 640px) {
+    header.top { padding: 1rem 1.25rem; font-size: 11px; }
+    header.top .meta .time { display: none; }
+  }
+
+  /* ─────────────────────────────────────────────
+     Hero
+     ───────────────────────────────────────────── */
+  section.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease) 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) 0.3s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    max-width: 640px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) 0.5s forwards;
+  }
+
+  .hero-title strong {
+    font-weight: 400;
+    font-style: normal;
+    color: var(--fg);
+  }
+
+  .hero-scroll {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) 0.7s forwards;
+  }
+
+  .hero-scroll .line {
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--fg-dim);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     Section primitives
+     ───────────────────────────────────────────── */
+  section.block {
+    padding: 7rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    section.block { padding: 5rem 0; }
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    align-items: baseline;
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     About section
+     ───────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+  }
+
+  .about-body {
+    max-width: 680px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--fg);
+  }
+
+  .about-body p {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-body em {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .about-body strong {
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .about-body { font-size: 17px; }
+  }
+
+  /* ─────────────────────────────────────────────
+     Work section
+     ───────────────────────────────────────────── */
+  .work-list {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+  }
+
+  .work-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .work-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    transition: background 0.4s var(--ease);
+    position: relative;
+  }
+
+  .work-item:first-child { border-top: none; padding-top: 0; }
+
+  .work-item:hover {
+    background: linear-gradient(to right, var(--accent-dim), transparent 50%);
+  }
+
+  .work-item:hover .work-arrow {
+    transform: translate(4px, -4px);
+    color: var(--accent);
+  }
+
+  .work-item:hover .work-name {
+    color: var(--accent);
+  }
+
+  .work-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .work-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 80;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .work-arrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--fg-muted);
+    transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+    display: inline-block;
+  }
+
+  .work-kind {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--fg-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .work-right {
+    padding-top: 0.5rem;
+  }
+
+  .work-desc {
+    color: var(--fg);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .work-metric {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--accent);
+  }
+
+  .work-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 0.3rem 0.65rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--fg-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .work-link {
+    color: inherit;
+    text-decoration: none;
+    display: contents;
+  }
+
+  @media (max-width: 768px) {
+    .work-list { grid-template-columns: 1fr; gap: 1rem; }
+    .work-item { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
+  }
+
+  /* ─────────────────────────────────────────────
+     Experience section
+     ───────────────────────────────────────────── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+  }
+
+  .exp-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    padding-bottom: 2rem;
+  }
+
+  .exp-side {
+    padding-top: 0.25rem;
+  }
+
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--fg);
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+  }
+
+  .exp-company {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-dates {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .exp-body ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-body li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    color: var(--fg);
+    line-height: 1.6;
+    border-top: 1px dashed var(--border);
+  }
+
+  .exp-body li:first-child { border-top: none; padding-top: 0; }
+
+  .exp-body li::before {
+    content: '§';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .exp-body li:first-child::before { top: 0; }
+
+  @media (max-width: 768px) {
+    .exp-grid, .exp-card {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     Toolkit section
+     ───────────────────────────────────────────── */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+  }
+
+  .tool-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .tool-group {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .tool-group:first-child { border-top: none; padding-top: 0; }
+
+  .tool-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+    line-height: 1.3;
+  }
+
+  .tool-label strong {
+    display: block;
+    font-style: normal;
+    color: var(--fg);
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+
+  .tool-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .tool-items .tag {
+    font-size: 12px;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .tool-group[data-tier="deep"] .tag {
+    border-color: var(--accent);
+    color: var(--fg);
+  }
+
+  @media (max-width: 768px) {
+    .tool-grid, .tool-group {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     Contact section
+     ───────────────────────────────────────────── */
+  section.contact {
+    padding: 7rem 0 5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 3rem;
+  }
+
+  .contact-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 70;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    margin-bottom: 2.5rem;
+    max-width: 780px;
+  }
+
+  .contact-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--fg-muted);
+    margin-bottom: 3rem;
+    max-width: 580px;
+  }
+
+  .contact-body strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    max-width: 640px;
+  }
+
+  .contact-link {
+    display: grid;
+    grid-template-columns: 140px 1fr 30px;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    text-decoration: none;
+    align-items: center;
+    transition: all 0.3s var(--ease);
+  }
+
+  .contact-link:hover {
+    padding-left: 0.75rem;
+    color: var(--accent);
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    transform: translate(4px, -4px);
+    color: var(--accent);
+  }
+
+  .contact-link-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+  }
+
+  .contact-link-value {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .contact-link-arrow {
+    font-family: var(--font-mono);
+    color: var(--fg-muted);
+    font-size: 14px;
+    transition: all 0.3s var(--ease);
+    text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .contact-link {
+      grid-template-columns: 100px 1fr 20px;
+      gap: 1rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     Footer
+     ───────────────────────────────────────────── */
+  footer {
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-dim);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  footer .footer-mark {
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 640px) {
+    footer {
+      padding: 1.5rem 1.25rem;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     Selection + focus
+     ───────────────────────────────────────────── */
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* ─────────────────────────────────────────────
+     Reveal on scroll
+     ───────────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────────────────────
+     HEADER
+     ────────────────────────────────────────────── -->
+<header class="top">
+  <span class="mark">AM / Portfolio</span>
+  <div class="meta">
+    <span class="time" id="time">—</span>
+    <span class="status">
+      <span class="pulse"></span>
+      <span>Available for work</span>
+    </span>
+  </div>
+</header>
+
+<!-- ──────────────────────────────────────────────
+     HERO
+     ────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">§ Portfolio / Est. 2023 / Jaipur → Remote</div>
+    <h1 class="hero-name">Amit <em>Mehla</em>.</h1>
+    <p class="hero-title">
+      <strong>Senior Frontend Engineer</strong> building fast, accessible,
+      genuinely enjoyable <em>SaaS interfaces</em> with React, Next.js, and TypeScript.
+    </p>
+    <div class="hero-scroll">
+      <span class="line"></span>
+      <span>Scroll to read</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     § 01 — ABOUT
+     ────────────────────────────────────────────── -->
+<section class="block" id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="section-num">§ 01<br/>About</div>
+      <div>
+        <h2 class="section-title" style="margin-bottom: 3rem;">
+          A frontend engineer who <em>ships</em>, not just experiments.
+        </h2>
+        <div class="about-body">
+          <p>
+            I've spent the last three years at <strong>CloudTechtiq Technologies</strong>
+            turning Figma files into production React applications — the unglamorous,
+            deeply satisfying work of making software feel fast, behave correctly on
+            every screen, and remain usable for people on flaky 4G connections.
+          </p>
+          <p>
+            My focus is narrow by design. <em>React, Next.js, and TypeScript — deeply.</em>
+            I know where their edges are, how they fail under load, and how to
+            profile and fix them. I can navigate Vue, Nuxt, and Node when a project
+            asks for it, but I don't pretend to be an expert in every framework
+            that trends on Hacker News.
+          </p>
+          <p>
+            What I care about: <strong>Core Web Vitals</strong>, accessibility that
+            goes beyond lip service, component libraries that other developers
+            actually enjoy using, and writing code a future teammate can read at
+            2 AM during an outage without cursing my name.
+          </p>
+          <p>
+            Based in Jaipur — working IST, set up for remote, happy to overlap
+            three to five hours with EMEA or US-East teams.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     § 02 — SELECTED WORK
+     ────────────────────────────────────────────── -->
+<section class="block" id="work">
+  <div class="container">
+    <div class="work-list reveal">
+      <div class="section-num">§ 02<br/>Work</div>
+      <div class="work-inner">
+        <h2 class="section-title" style="margin-bottom: 3rem;">
+          Selected <em>work</em>.
+        </h2>
+
+        <!-- ⚠️ REPLACE these with your actual projects. Keep the structure. -->
+
+        <a href="#" class="work-link">
+          <div class="work-item">
+            <div>
+              <div class="work-meta">
+                <span>Project · 2025</span>
+                <span class="work-arrow">↗</span>
+              </div>
+              <div class="work-name">SaaS Analytics Dashboard</div>
+              <div class="work-kind">— Customer-facing product surface</div>
+            </div>
+            <div class="work-right">
+              <p class="work-desc">
+                Rebuilt a slow, legacy analytics dashboard into a Next.js 14
+                application with streaming server components, virtualized tables
+                for 100k+ row datasets, and a custom charting layer built on D3.
+              </p>
+              <p class="work-metric">
+                LCP 4.2s → 1.6s · Bundle size −48% · TTI under 2s on 4G.
+              </p>
+              <div class="work-stack">
+                <span class="tag">Next.js 14</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">React Server Components</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">D3</span>
+                <span class="tag">React Query</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-link">
+          <div class="work-item">
+            <div>
+              <div class="work-meta">
+                <span>Project · 2024</span>
+                <span class="work-arrow">↗</span>
+              </div>
+              <div class="work-name">Component Library · Design System</div>
+              <div class="work-kind">— Internal tooling for 4 product teams</div>
+            </div>
+            <div class="work-right">
+              <p class="work-desc">
+                Designed and shipped a 40+ component React library with Storybook
+                docs, full TypeScript types, tree-shakeable exports, and WCAG 2.1
+                AA compliance baked into every primitive.
+              </p>
+              <p class="work-metric">
+                Feature delivery ~35% faster across 4 product teams.
+              </p>
+              <div class="work-stack">
+                <span class="tag">React 18</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Storybook</span>
+                <span class="tag">Radix UI</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Vitest</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-link">
+          <div class="work-item">
+            <div>
+              <div class="work-meta">
+                <span>Case Study · 2024</span>
+                <span class="work-arrow">↗</span>
+              </div>
+              <div class="work-name">Core Web Vitals Overhaul</div>
+              <div class="work-kind">— Performance engineering on a SaaS checkout</div>
+            </div>
+            <div class="work-right">
+              <p class="work-desc">
+                Audited and rebuilt the critical rendering path of a customer
+                checkout flow — image delivery pipeline, font-loading strategy,
+                route-level code splitting, and RUM instrumentation with Vercel
+                Analytics.
+              </p>
+              <p class="work-metric">
+                Mobile conversion +12% · CLS from 0.28 to 0.04.
+              </p>
+              <div class="work-stack">
+                <span class="tag">Next.js</span>
+                <span class="tag">Lighthouse</span>
+                <span class="tag">Chrome DevTools</span>
+                <span class="tag">Web Vitals</span>
+                <span class="tag">Vercel</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-link">
+          <div class="work-item">
+            <div>
+              <div class="work-meta">
+                <span>Open Source · 2024</span>
+                <span class="work-arrow">↗</span>
+              </div>
+              <div class="work-name">Personal Experiments</div>
+              <div class="work-kind">— Side projects & OSS contributions</div>
+            </div>
+            <div class="work-right">
+              <p class="work-desc">
+                Small, focused experiments where I try new ideas — a canvas-based
+                gradient editor, a Svelte benchmark harness, typography tooling.
+                Things I build when I want to learn something, not ship it.
+              </p>
+              <p class="work-metric">
+                See the full list on GitHub.
+              </p>
+              <div class="work-stack">
+                <span class="tag">SvelteKit</span>
+                <span class="tag">Canvas API</span>
+                <span class="tag">WASM</span>
+                <span class="tag">Vite</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     § 03 — EXPERIENCE
+     ────────────────────────────────────────────── -->
+<section class="block" id="experience">
+  <div class="container">
+    <div class="exp-grid reveal">
+      <div class="section-num">§ 03<br/>Experience</div>
+      <div>
+        <h2 class="section-title" style="margin-bottom: 3rem;">
+          Where I <em>work</em>.
+        </h2>
+
+        <div class="exp-card">
+          <div class="exp-side">
+            <div class="exp-role">Senior Frontend Engineer</div>
+            <div class="exp-company">CloudTechtiq Technologies</div>
+            <div class="exp-dates">Feb 2023 — Present · Jaipur, IN</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>
+                Shipped and maintained production React + Next.js applications
+                for SaaS clients — TypeScript-first code, reusable component
+                library, obsessive attention to Core Web Vitals.
+              </li>
+              <li>
+                Cut average LCP across flagship product by ~60% via Next.js
+                image optimization, route-level code splitting, and critical-CSS
+                inlining — measured with Lighthouse and real-user monitoring.
+              </li>
+              <li>
+                Built a 40+ component design system with Storybook docs and
+                full TypeScript types, cutting feature-delivery time for
+                downstream product teams by roughly a third.
+              </li>
+              <li>
+                Integrated REST and GraphQL APIs with proper error boundaries,
+                loading states, and client-side caching via React Query.
+              </li>
+              <li>
+                Drove WCAG 2.1 AA compliance across the customer portal —
+                resolved axe-core violations, added keyboard flows, improved
+                screen-reader navigation.
+              </li>
+              <li>
+                Established frontend code-review standards, PR templates, and
+                onboarding docs that cut new-hire ramp time in half.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     § 04 — TOOLKIT
+     ────────────────────────────────────────────── -->
+<section class="block" id="toolkit">
+  <div class="container">
+    <div class="tool-grid reveal">
+      <div class="section-num">§ 04<br/>Toolkit</div>
+      <div>
+        <h2 class="section-title" style="margin-bottom: 3rem;">
+          What I <em>actually</em> use.
+        </h2>
+        <div class="tool-inner">
+
+          <div class="tool-group" data-tier="deep">
+            <div class="tool-label">
+              <strong>Deep.</strong>
+              <em>Daily, production, confident in interview.</em>
+            </div>
+            <div class="tool-items">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React 18 / 19</span>
+              <span class="tag">Next.js 14+</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Redux Toolkit</span>
+              <span class="tag">React Query</span>
+              <span class="tag">JavaScript (ES2023+)</span>
+              <span class="tag">HTML5 / CSS3</span>
+              <span class="tag">Git</span>
+              <span class="tag">REST / GraphQL</span>
+            </div>
+          </div>
+
+          <div class="tool-group" data-tier="adjacent">
+            <div class="tool-label">
+              <strong>Adjacent.</strong>
+              <em>Shipped it, comfortable, not claiming mastery.</em>
+            </div>
+            <div class="tool-items">
+              <span class="tag">Vue 3</span>
+              <span class="tag">Nuxt.js</span>
+              <span class="tag">Node.js (BFF)</span>
+              <span class="tag">Zustand</span>
+              <span class="tag">Jest</span>
+              <span class="tag">Testing Library</span>
+              <span class="tag">Cypress</span>
+              <span class="tag">Storybook</span>
+              <span class="tag">Vite</span>
+              <span class="tag">MongoDB</span>
+            </div>
+          </div>
+
+          <div class="tool-group" data-tier="learning">
+            <div class="tool-label">
+              <strong>Exploring.</strong>
+              <em>Curious, experimenting, side-project territory.</em>
+            </div>
+            <div class="tool-items">
+              <span class="tag">SvelteKit</span>
+              <span class="tag">SolidJS</span>
+              <span class="tag">Qwik</span>
+              <span class="tag">WebAssembly</span>
+              <span class="tag">Rust</span>
+              <span class="tag">tRPC</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     CONTACT
+     ────────────────────────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid reveal">
+      <div class="section-num">§ 05<br/>Contact</div>
+      <div>
+        <h2 class="contact-headline">
+          Got a product that needs a <em>frontend engineer</em> who cares?
+        </h2>
+        <p class="contact-body">
+          I'm open to <strong>Senior Frontend Engineer</strong> or
+          <strong>Tech Lead</strong> roles at product companies — ideally B2B SaaS.
+          India-based, remote-India, or remote-global. If that sounds like your
+          team, say hello.
+        </p>
+
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:amit@example.com">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">amit@example.com</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/amit-mehla07/" target="_blank" rel="noopener">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">/in/amit-mehla07</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a class="contact-link" href="https://github.com/" target="_blank" rel="noopener">
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">/amitmehla</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a class="contact-link" href="#" target="_blank" rel="noopener">
+            <span class="contact-link-label">Résumé</span>
+            <span class="contact-link-value">Download PDF</span>
+            <span class="contact-link-arrow">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     FOOTER
+     ────────────────────────────────────────────── -->
+<footer>
+  <span class="footer-mark">© Amit Mehla · <span id="year">2026</span></span>
+  <span>Hand-built · Next.js on Vercel · No trackers</span>
+</footer>
+
+<script>
+  // ──────────────────────────────────────────────
+  // Live IST clock in header
+  // ──────────────────────────────────────────────
+  const timeEl = document.getElementById('time');
+  function updateTime() {
+    const now = new Date();
+    const opts = {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    };
+    const time = new Intl.DateTimeFormat('en-GB', opts).format(now);
+    if (timeEl) timeEl.textContent = `${time} IST`;
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+
+  // ──────────────────────────────────────────────
+  // Year in footer
+  // ──────────────────────────────────────────────
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // ──────────────────────────────────────────────
+  // Intersection reveal on scroll
+  // ──────────────────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+  revealEls.forEach((el) => io.observe(el));
+
+  // ──────────────────────────────────────────────
+  // Name scramble on load
+  // ──────────────────────────────────────────────
+  const nameEl = document.querySelector('.hero-name em');
+  if (nameEl) {
+    const finalText = nameEl.textContent;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let frame = 0;
+    const totalFrames = 24;
+    const scramble = () => {
+      if (frame >= totalFrames) {
+        nameEl.textContent = finalText;
+        return;
+      }
+      let out = '';
+      for (let i = 0; i < finalText.length; i++) {
+        if (i < (frame / totalFrames) * finalText.length) {
+          out += finalText[i];
+        } else if (finalText[i] === ' ') {
+          out += ' ';
+        } else {
+          out += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+      nameEl.textContent = out;
+      frame++;
+      requestAnimationFrame(scramble);
+    };
+    setTimeout(scramble, 500);
+  }
+</script>
+
+</body>
+</html>
